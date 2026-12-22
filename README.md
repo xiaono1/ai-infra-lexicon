@@ -23,11 +23,17 @@
 - **KaTeX 数学公式渲染**：原生支持行内 `$...$` 与块级 `$$...$$` 学术公式。
 - **多维浏览与即时搜索**：支持领域目录 / 卡片总览 / A–Z 索引、`⌘K` 全局即时搜索，以及交互式知识关联图谱。
 
-## 本地开发与新增词条
+## 本地开发、新增词条与部署
 
 ```bash
 npm install
 npm run dev
 ```
 
-在 `content/terms/` 下新建 `<slug>.md` 即可自动收录并建立交叉索引，推送至 `main` 分支后通过 GitHub Actions 自动构建发布到 GitHub Pages。
+在 `content/terms/` 下新建 `<slug>.md` 即可自动收录并建立交叉索引。发布到 GitHub Pages 只需运行：
+
+```bash
+npm run deploy
+```
+
+> 如希望改为推送 `main` 后由 GitHub Actions 自动构建，可先执行 `gh auth refresh -s workflow` 授权 `workflow` 权限，再将 `docs/github-pages-workflow.yml` 移动到 `.github/workflows/deploy.yml` 并在仓库 Settings → Pages 中将构建源切换为 GitHub Actions。
